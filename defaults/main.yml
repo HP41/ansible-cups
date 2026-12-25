@@ -11,12 +11,13 @@ cups_cups_browsed_conf_template: ""
 cups_snmp_conf_template: ""
 
 cups_hplip: True
-cups_ricoh_openprinting_ppds: True
+cups_ricoh_openprinting_ppds: "{{ false if ansible_distribution_version is version('13', '>=') else true | bool }}"
 cups_openprinting_apt_required: "{{cups_ricoh_openprinting_ppds}}"
 
-cups_openprinting_apt_key_id: 24CBF5474CFD1E2F
-cups_openprinting_key_server: keyserver.ubuntu.com
-cups_openprinting_repo: "deb http://www.openprinting.org/download/printdriver/debian/ lsb3.2 main"
+cups_openprinting_apt_key_location: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xf8897b6f00075648e248b7ec24cbf5474cfd1e2f
+cups_openprinting_apt_key_checksum: sha256:2a1d54b67275c2d94dfb36adb8207fa67f0cc91e78d4d786dace8948a45db380
+cups_openprinting_repo_url: "http://www.openprinting.org/download/printdriver/debian/"
+cups_openprinting_repo_codename: lsb3.2 
 
 cups_ppd_files_to_be_copied: ""
 
@@ -65,7 +66,7 @@ cups_class_list: []
 
 cups_packages_to_install:
   - cups
-  - cups-pdf
+  - printer-driver-cups-pdf
 cups_xinetd_location: "/etc/xinetd.d"
 cups_tmp_location: "/tmp/cups-ansible"
 cups_admin_grp: lpadmin
@@ -78,6 +79,6 @@ cups_etc_files_mode: 0644
 
 cups_expect_pkgs:
   - "expect"
-  - "python-pexpect"
+  - "python3-pexpect"
 cups_ppd_shared_location: "/opt/share/ppd"
 cups_ricoh_ppd_location: "/opt/OpenPrinting-Ricoh/ppds/Ricoh"

@@ -34,7 +34,7 @@
   when: cups_snmp_conf_template|default("") != ""
 
 - name: Include - Copy SSL certificates if necessary variables are defined - cups_source_ssl_private_key_location AND cups_source_ssl_public_key_location.
-  include: cups_install_ssl_cert.yml
+  ansible.builtin.include_tasks: cups_install_ssl_cert.yml
   when: (cups_source_ssl_private_key_location|default("") != "") and (cups_source_ssl_public_key_location|default("") != "")
 
 - name: Start back up cups service(s)

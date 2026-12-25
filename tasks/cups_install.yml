@@ -13,5 +13,5 @@
     - "{{cups_lpadmin_users}}"
 
 - name: Include - CUPS-LPD
-  include: cups_install_lpd.yml
+  ansible.builtin.include_tasks: cups_install_lpd.yml
   when: cups_lpd

@@ -11,18 +11,15 @@
     recurse: yes
     state: directory
 
-- block:
-    - name: Add OpenPrinting APT Key
-      apt_key:
-        id: "{{cups_openprinting_apt_key_id}}"
-        keyserver: "{{cups_openprinting_key_server}}"
-
-    - name: Add OpenPrinting Package repo
-      apt_repository:
-        repo: "{{cups_openprinting_repo}}"
-        state: present
-        update_cache: yes
+- ansible.builtin.include_role:
+    name: hax0rbana_adam.apt_repo
   when: cups_openprinting_apt_required is defined and cups_openprinting_apt_required == True
+  vars:
+    apt_repo_key_url: "{{ cups_openprinting_apt_key_location }}"
+    apt_repo_key_checksum: "{{ cups_openprinting_apt_key_checksum }}"
+    apt_repo_key_filename: openprinting.asc
+    apt_repo_url: "{{ cups_openprinting_repo_url }}"
+    apt_repo_codename: "{{ cups_openprinting_repo_codename }}"
 
 - name: Update apt cache.
   apt:

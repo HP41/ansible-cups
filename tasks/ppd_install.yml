@@ -1,10 +1,10 @@
 ---
 - name: Include - Install Ricoh PPDs.
-  include: ppd_ricoh.yml
+  ansible.builtin.include_tasks: ppd_ricoh.yml
   when: cups_ricoh_openprinting_ppds
 
 - name: Include - HP PPDs - HPLIP.
-  include: ppd_hp.yml
+  ansible.builtin.include_tasks: ppd_hp.yml
   when: cups_hplip
 
 - name: Copy PPDs in the ppds_to_be_copied folder

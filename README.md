@@ -61,11 +61,12 @@
 ### Installation and copying of PPDs:
 * `cups_ppd_files_to_be_copied`: The folder to copy all .ppd files from - Default=None
 * `cups_hplip`: Should it install HPLIP - Default=`True`
-* `cups_ricoh_openprinting`: Should it install OpenPrinting-Ricoh drivers/PPDs - Default=`True`
+* `cups_ricoh_openprinting_ppds`: Should it install OpenPrinting-Ricoh drivers/PPDs - Default=false on Debian 13+, true otherwise
 * `cups_openprinting_apt_required`: This is defined as a ternary. It controls if the OpenPrinting APT key and repo is added based on Ricoh drivers are being installed or not. It can be easily overriden to your value.
-* `cups_openprinting_apt_key_id`: The APT key id to obtain from keyserver below. Default=24CBF5474CFD1E2F
-* `cups_openprinting_key_server`: The keyserver to acquire the key from for the below repo - Default=keyserver.ubuntu.com
-* `cups_openprinting_repo`: The OpenPrinting Repo to add - Default="deb http://www.openprinting.org/download/printdriver/debian/ lsb3.2 main"
+* `cups_openprinting_apt_key_checksum`: The APT key's checksum. Default=sha256:2a1d54b67275c2d94dfb36adb8207fa67f0cc91e78d4d786dace8948a45db380
+* `cups_openprinting_apt_key_location`: The location to acquire the key for the below repo - Default=https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xf8897b6f00075648e248b7ec24cbf5474cfd1e2f
+* `cups_openprinting_repo_url`: The URL of the OpenPrinting Repo to add - Default="http://www.openprinting.org/download/printdriver/debian/"
+* `cups_openprinting_repo_codename`: The codename for the OpenPrinting Repo to add - Default=lsb3.2
 
 
 ### Installation of Printers and classes:
@@ -80,7 +81,7 @@
 * `cups_printers_and_classes_to_be_removed`: Printers and classes you would like to specifically remove.
 
 ### Variables related to operation of the role and general CUPS setup:
-* `cups_packages_to_install`: The CUPS packages to install. This can be overridden for a specific package version if needed - Default=`cups, cups-pdf`
+* `cups_packages_to_install`: The CUPS packages to install. This can be overridden for a specific package version if needed - Default=`cups, printer-driver-cups-pdf`
 * `cups_xinetd_location`: The location of xinet.d files - Default=`/etc/xinetd.d`
 * `cups_tmp_location`: Temp location that this role uses for copying files and running scripts. Location is created if it doesn't exist - Default=`/tmp/cups-ansible`
 * `cups_admin_grp`: The group that has admin access to CUPS. This is referenced when adding users (if defined) to CUPS admin roles - Default=`lpadmin`
